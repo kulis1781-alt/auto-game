@@ -19,7 +19,16 @@ private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 fun configureAppCheck(context: Context, intent: Intent?) {
     try {
         if (FirebaseApp.getApps(context).isEmpty()) {
-            FirebaseApp.initializeApp(context)
+            val initialized = FirebaseApp.initializeApp(context)
+            if (initialized == null) {
+                val appIdRes = context.resources.getIdentifier("google_app_id", "string", context.packageName)
+                if (appIdRes == 0) {
+                    Log.e(TAG, "google_app_id resource missing — app/google-services.json was not bundled into this APK.")
+                } else {
+                    Log.e(TAG, "FirebaseApp.initializeApp returned null despite google_app_id being present.")
+                }
+                return
+            }
         }
 
         if (BuildConfig.DEBUG) {

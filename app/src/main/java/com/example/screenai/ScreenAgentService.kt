@@ -248,6 +248,18 @@ class ScreenAgentService : Service() {
         ScreenAgentBus.setAnalyzing(true, "Нейросеть анализирует экран...")
         updateOverlayText("Думаю...", status.isPaused)
 
+        if (com.google.firebase.FirebaseApp.getApps(this).isEmpty()) {
+            val app = com.google.firebase.FirebaseApp.initializeApp(this)
+            if (app == null) {
+                val msg = "В этом APK нет файла Firebase (app/google-services.json). Добавьте его в репозиторий GitHub (или Secret GOOGLE_SERVICES_JSON) и пересоберите APK."
+                ScreenAgentBus.setError(msg)
+                updateOverlayText("Нет Firebase", true)
+                ScreenAgentBus.setPaused(true)
+                if (!frame.isRecycled) frame.recycle()
+                return 2500L
+            }
+        }
+
         return try {
             val decision = agent.analyzeFrame(
                 frame = frame,

@@ -180,6 +180,12 @@ fun ScreenPilotScreen(
             ScreenAgentBus.setError("Сначала включите Службу спец. возможностей в настройках.")
             return
         }
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty() &&
+            com.google.firebase.FirebaseApp.initializeApp(context) == null
+        ) {
+            ScreenAgentBus.setError("В этом APK отсутствует app/google-services.json. Добавьте его в GitHub и пересоберите APK.")
+            return
+        }
         scope.launch {
             ScreenAgentBus.setError(null)
             ScreenAgentBus.setAnalyzing(true, "Делаю снимок экрана...")
