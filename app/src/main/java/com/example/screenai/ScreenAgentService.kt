@@ -295,7 +295,12 @@ class ScreenAgentService : Service() {
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "AI cycle failed", e)
-            val msg = e.localizedMessage ?: "Ошибка анализа экрана"
+            val rawMsg = e.localizedMessage ?: "Ошибка анализа экрана"
+            val msg = if (rawMsg.contains("App Check", ignoreCase = true)) {
+                "Ошибка проверки App Check (403). Убедитесь, что устройство подключено к интернету и установлен свежий APK."
+            } else {
+                rawMsg
+            }
             ScreenAgentBus.setError(msg)
             updateOverlayText("Ошибка ИИ", true)
             ScreenAgentBus.setPaused(true)
@@ -359,9 +364,9 @@ class ScreenAgentService : Service() {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
+            gravity = Gravity.TOP or Gravity.END
             x = 24
-            y = 180
+            y = 48
         }
 
         val container = LinearLayout(this).apply {

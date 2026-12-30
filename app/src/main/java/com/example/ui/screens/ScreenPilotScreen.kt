@@ -218,7 +218,11 @@ fun ScreenPilotScreen(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                ScreenAgentBus.setError(e.localizedMessage ?: "Ошибка анализа кадра")
+                val raw = e.localizedMessage ?: "Ошибка анализа кадра"
+                val msg = if (raw.contains("App Check", ignoreCase = true)) {
+                    "Ошибка проверки App Check (403). Проверьте интернет и переустановите свежий APK."
+                } else raw
+                ScreenAgentBus.setError(msg)
             }
         }
     }
