@@ -1,0 +1,6 @@
+{
+  "name": "НейроАркада",
+  "description": "Коллекция мини-игр, которые ИИ-алгоритмы проходят сами в реальном времени с визуализацией решений",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">НейроАркада</string>
+    <string name="tab_screen_ai">Экран ИИ</string>
+    <string name="tab_games">Аркада</string>
+    <string name="tab_stats">Статистика</string>
+    <string name="tab_lab">Модели</string>
+    <string name="hero_badge">АВТОНОМНЫЙ ИИ</string>
+    <string name="hero_title">НейроАркада</string>
+    <string name="hero_subtitle">Смотрите, как алгоритмы думают и проходят классические игры сами</string>
+    <string name="hero_cta">Запустить демо</string>
+    <string name="section_games">Игры с ИИ-пилотом</string>
+    <string name="action_back">Назад</string>
+    <string name="action_play">Старт</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_step">Шаг</string>
+    <string name="action_reset">Заново</string>
+    <string name="action_auto">ИИ</string>
+    <string name="action_manual">Сам</string>
+    <string name="action_thoughts">Мысли ИИ</string>
+    <string name="action_clear_history">Очистить</string>
+    <string name="label_score">Счёт</string>
+    <string name="label_best">Рекорд</string>
+    <string name="label_steps">Ходы</string>
+    <string name="label_speed">Скорость</string>
+    <string name="label_brain">Модель ИИ</string>
+    <string name="label_status_win">Победа ИИ</string>
+    <string name="label_status_loss">Поражение</string>
+    <string name="label_status_running">Думает...</string>
+    <string name="stats_empty_title">Пока нет завершённых партий</string>
+    <string name="stats_empty_subtitle">Запустите любую мини-игру и дайте ИИ доиграть партию — результаты появятся здесь</string>
+    <string name="accessibility_service_label">НейроАркада — Авто-жесты ИИ</string>
+    <string name="accessibility_service_description">Позволяет нейросети выполнять нажатия и свайпы в играх на экране по вашему запуску. Работает только при активном захвате экрана.</string>
+    <string name="capture_notif_channel_name">Захват экрана ИИ</string>
+    <string name="capture_notif_title">Экранный ИИ активен</string>
+    <string name="capture_notif_stop">Стоп</string>
+</resources>
